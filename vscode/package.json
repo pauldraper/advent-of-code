@@ -1,0 +1,78 @@
+{
+  "name": "advent-of-code",
+  "displayName": "Advent of Code",
+  "description": "Download input, run, and submit Advent of Code solutions with the aoc CLI",
+  "version": "0.1.0",
+  "publisher": "pauldraper",
+  "private": true,
+  "repository": "https://github.com/pauldraper/advent-of-code",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "extension.js",
+  "activationEvents": [
+    "onLanguage:python"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "aoc.download",
+        "title": "Download Input",
+        "category": "AoC"
+      },
+      {
+        "command": "aoc.run",
+        "title": "Run",
+        "category": "AoC"
+      },
+      {
+        "command": "aoc.submit",
+        "title": "Submit",
+        "category": "AoC"
+      },
+      {
+        "command": "aoc.runAndSubmit",
+        "title": "Run and Submit",
+        "category": "AoC"
+      },
+      {
+        "command": "aoc.openPuzzle",
+        "title": "Open Puzzle",
+        "category": "AoC"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "aoc.run",
+        "key": "ctrl+alt+r",
+        "when": "resourceFilename =~ /^part_\\d\\.py$/"
+      },
+      {
+        "command": "aoc.submit",
+        "key": "ctrl+alt+s",
+        "when": "resourceFilename =~ /^part_\\d\\.py$/"
+      },
+      {
+        "command": "aoc.download",
+        "key": "ctrl+alt+d",
+        "when": "resourceFilename =~ /^part_\\d\\.py$/"
+      }
+    ],
+    "configuration": {
+      "title": "Advent of Code",
+      "properties": {
+        "aoc.path": {
+          "type": "string",
+          "default": "aoc",
+          "description": "Path to the aoc CLI"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3"
+  }
+}

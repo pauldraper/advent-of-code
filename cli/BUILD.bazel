@@ -1,0 +1,17 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_binary")
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+
+rust_binary(
+    name = "aoc",
+    srcs = ["src/main.rs"],
+    edition = "2024",
+    deps = all_crate_deps(normal = True),
+)
+
+sh_binary(
+    name = "install",
+    srcs = ["install.sh"],
+    args = ["$(rootpath :aoc)"],
+    data = [":aoc"],
+)
